@@ -67,32 +67,35 @@
   .tab{border:1px solid #c6d0dd;background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font:inherit;font-size:13.5px;color:var(--accent)}
   .tab.on{background:var(--accent);color:#fff;border-color:var(--accent)}
   .pane{display:none} .pane.on{display:block}
+  header .wrap{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+  .prefbtn{flex:none;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:7px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+  .prefbtn:hover{background:rgba(255,255,255,.22)}
+  .prefbtn .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#f0b429;vertical-align:1px}
+  .prefbtn.ready .dot{background:#4cc38a}
+  .modal{position:fixed;inset:0;background:rgba(20,28,40,.45);display:none;align-items:center;justify-content:center;z-index:10;padding:20px}
+  .modal.on{display:flex}
+  .modal .box{background:#fff;border-radius:14px;max-width:560px;width:100%;padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.2)}
+  .modal h2{margin:0 0 14px;font-size:17px;color:var(--accent)}
+  .modal .row{margin-bottom:14px}
+  .check{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--ink)}
+  .check input{width:auto;margin-top:3px}
+  .modal .actions{justify-content:flex-end;margin-top:6px}
+  .prefmsg{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:8px 10px;font-size:13.5px;margin-bottom:12px;display:none}
   footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
   .warnfile{color:var(--ko)}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-  <h1>Contrôle de dossier de vente</h1>
-  <p>Déposez les pièces d'un dossier de vente de maison : l'assistant vérifie leur présence, leur validité et leur cohérence, puis prépare le mail de relance.</p>
+  <div><h1>Contrôle de dossier de vente</h1>
+  <p>Déposez les pièces d'un dossier de vente de maison : l'assistant vérifie leur présence, leur validité et leur cohérence, puis prépare le mail de relance.</p></div>
+  <button id="openprefs" class="prefbtn" title="Préférences"><span class="dot"></span>⚙ Préférences</button>
 </div></header>
 <div class="demo-banner"><div class="wrap">Prototype de démonstration – Atecna. L'assistant prépare ; le clerc vérifie ; le notaire décide. À utiliser uniquement avec des dossiers fictifs ou anonymisés.</div></div>
 
 <main class="wrap">
   <section class="card">
-    <h2><span class="step">1</span>Accès à Claude</h2>
-    <div class="keyrow">
-      <div><label for="key">Clé API Anthropic</label><input id="key" type="password" placeholder="sk-ant-…" autocomplete="off"></div>
-      <div><label for="model">Modèle</label><select id="model">
-        <option value="claude-sonnet-5-5">Claude Sonnet 5.5 (rapide)</option>
-        <option value="claude-opus-5-5">Claude Opus 5.5 (plus approfondi)</option>
-      </select></div>
-    </div>
-    <div class="hint">La clé reste dans ce navigateur, le temps de la session : elle n'est ni enregistrée ni envoyée ailleurs qu'à l'API d'Anthropic.</div>
-  </section>
-
-  <section class="card">
-    <h2><span class="step">2</span>Le dossier</h2>
+    <h2><span class="step">1</span>Le dossier</h2>
     <div class="grid">
       <div><label for="type">Type de bien</label><input id="type" value="Maison individuelle"></div>
       <div><label for="addr">Adresse du bien</label><input id="addr" placeholder="8 rue des Hirondelles, 59290 Wasquehal"></div>
@@ -102,7 +105,7 @@
   </section>
 
   <section class="card">
-    <h2><span class="step">3</span>Les pièces</h2>
+    <h2><span class="step">2</span>Les pièces</h2>
     <div id="drop" class="drop"><strong>Glissez les PDF ici</strong> ou cliquez pour les choisir<br><span class="hint">PDF contenant du texte. Les documents scannés (images) ne sont pas lus dans ce prototype.</span></div>
     <input id="pick" type="file" accept="application/pdf" multiple hidden>
     <div id="files" class="files"></div>
@@ -149,6 +152,20 @@
     <div class="actions"><button class="btn ghost" id="dl">Télécharger le rapport (HTML)</button></div>
   </section>
 </main>
+<div id="prefs" class="modal" role="dialog" aria-modal="true" aria-labelledby="prefs-title">
+  <div class="box">
+    <h2 id="prefs-title">Préférences</h2>
+    <div id="prefmsg" class="prefmsg">Pour lancer un contrôle, renseignez d'abord une clé API Anthropic.</div>
+    <div class="row"><label for="key">Clé API Anthropic</label><input id="key" type="password" placeholder="sk-ant-…" autocomplete="off"></div>
+    <div class="row"><label for="model">Modèle</label><select id="model">
+      <option value="claude-sonnet-5-5">Claude Sonnet 5.5 (rapide)</option>
+      <option value="claude-opus-5-5">Claude Opus 5.5 (plus approfondi)</option>
+    </select></div>
+    <div class="row"><label class="check"><input id="remember" type="checkbox" checked><span>Mémoriser ces préférences sur cet ordinateur<br><span class="hint">La clé est alors conservée dans ce navigateur. Décochez la case sur un poste partagé.</span></span></label></div>
+    <div class="hint">La clé n'est envoyée qu'à l'API d'Anthropic.</div>
+    <div class="actions"><button class="btn ghost" id="clearprefs">Effacer</button><button class="btn" id="saveprefs">Enregistrer</button></div>
+  </div>
+</div>
 <footer>Prototype Atecna – démonstration. Check-list et consignes en version proto, à valider par l'étude avant tout usage réel.</footer>
 
 <script>
@@ -218,8 +235,28 @@ function renderFiles(){
   $("#files").querySelectorAll("button").forEach(b=>b.onclick=()=>{files.splice(+b.dataset.i,1);renderFiles();});
   updateRun();
 }
-function updateRun(){ $("#run").disabled = !(files.length && files.every(f=>!f.loading) && $("#key").value.trim()); }
-$("#key").addEventListener("input", updateRun);
+function updateRun(){ $("#run").disabled = !(files.length && files.every(f=>!f.loading)); }
+
+const PREF_KEY = "controle-dossier-vente-prefs";
+let prefs = {key:"", model:"claude-sonnet-5-5"};
+try{ const saved = JSON.parse(localStorage.getItem(PREF_KEY)||"null"); if(saved) prefs = {...prefs, ...saved}; }catch(_){}
+function refreshPrefBtn(){ $("#openprefs").classList.toggle("ready", !!prefs.key); $("#openprefs").title = prefs.key ? "Préférences (clé renseignée)" : "Préférences (clé à renseigner)"; }
+function openPrefs(needKey){
+  $("#key").value = prefs.key; $("#model").value = prefs.model;
+  $("#prefmsg").style.display = needKey ? "block" : "none";
+  $("#prefs").classList.add("on"); setTimeout(()=>$("#key").focus(), 50);
+}
+function closePrefs(){ $("#prefs").classList.remove("on"); }
+$("#openprefs").onclick = ()=>openPrefs(false);
+$("#saveprefs").onclick = ()=>{
+  prefs = {key: $("#key").value.trim(), model: $("#model").value};
+  try{ if($("#remember").checked) localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); else localStorage.removeItem(PREF_KEY); }catch(_){}
+  refreshPrefBtn(); closePrefs();
+};
+$("#clearprefs").onclick = ()=>{ prefs = {key:"", model:"claude-sonnet-5-5"}; try{ localStorage.removeItem(PREF_KEY); }catch(_){} $("#key").value=""; refreshPrefBtn(); };
+$("#prefs").addEventListener("click", e=>{ if(e.target.id==="prefs") closePrefs(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closePrefs(); });
+refreshPrefBtn();
 
 const drop = $("#drop");
 drop.onclick = ()=>$("#pick").click();
@@ -244,6 +281,7 @@ function setStatus(html){ $("#status").innerHTML = html; }
 function showErr(m){ const e=$("#err"); e.textContent=m; e.style.display="block"; }
 
 $("#run").onclick = async ()=>{
+  if(!prefs.key){ openPrefs(true); return; }
   $("#err").style.display="none"; $("#results").style.display="none";
   $("#run").disabled = true;
   started = Date.now(); let received = 0;
@@ -251,15 +289,15 @@ $("#run").onclick = async ()=>{
   try{
     const res = await fetch("https://api.anthropic.com/v1/messages",{
       method:"POST",
-      headers:{"content-type":"application/json","x-api-key":$("#key").value.trim(),"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
-      body: JSON.stringify({model:$("#model").value, max_tokens:16000, stream:true,
+      headers:{"content-type":"application/json","x-api-key":prefs.key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
+      body: JSON.stringify({model:prefs.model, max_tokens:16000, stream:true,
         system: CONSIGNES + "\n\n# Check-list de référence (fichier « Checklist dossier de vente maison »)\n\n" + CHECKLIST + "\n\n" + FORMAT,
         messages:[{role:"user",content:buildUser()}]})
     });
     if(!res.ok){
       let msg = `Erreur ${res.status}`;
       try{ const j = await res.json(); msg += " : " + (j.error?.message || ""); }catch(_){}
-      if(res.status===401) msg = "Clé API refusée : vérifiez la clé saisie.";
+      if(res.status===401) msg = "Clé API refusée : vérifiez la clé dans les Préférences.";
       if(res.status===429) msg = "Trop de demandes en peu de temps : patientez une minute puis relancez.";
       if(res.status===529) msg = "Le service est momentanément surchargé : relancez dans quelques instants.";
       throw new Error(msg);

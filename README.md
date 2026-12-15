@@ -5,7 +5,7 @@ Prototype Atecna : une page web qui contrôle les pièces d'un dossier de vente 
 ## Utilisation
 
 1. Ouvrir la page publiée (GitHub Pages).
-2. Coller une clé API Anthropic : elle reste dans le navigateur, le temps de la session, et n'est envoyée qu'à l'API d'Anthropic.
+2. Cliquer sur « Préférences » (en haut à droite) et y renseigner une clé API Anthropic. Elle peut être mémorisée dans le navigateur et n'est envoyée qu'à l'API d'Anthropic.
 3. Renseigner le dossier (type de bien, adresse, dates du compromis et de l'acte).
 4. Déposer les pièces en PDF, puis cliquer sur « Contrôler le dossier ».
 
