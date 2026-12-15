@@ -26,7 +26,11 @@
   .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
   @media(max-width:800px){.grid{grid-template-columns:1fr 1fr}}
   label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
-  input,select{width:100%;padding:9px 10px;border:1px solid #cfd5de;border-radius:8px;font:inherit;background:#fff}
+  input,select{width:100%;height:42px;padding:0 10px;border:1px solid #cfd5de;border-radius:8px;font:inherit;line-height:normal;background:#fff;color:var(--ink)}
+  input[type=date]{appearance:none;-webkit-appearance:none}
+  input[type=checkbox]{height:auto}
+  .req{color:#d92d20;font-weight:700;margin-left:2px}
+  .reqnote{font-size:12px;color:var(--muted);margin-top:10px}
   .keyrow{display:grid;grid-template-columns:1fr 220px;gap:12px}
   .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
   .drop{border:2px dashed #b9c3d1;border-radius:12px;padding:28px;text-align:center;color:var(--muted);cursor:pointer;transition:.15s;background:#fafbfc}
@@ -104,11 +108,12 @@
   <section class="card">
     <h2><span class="step">1</span>Le dossier</h2>
     <div class="grid">
-      <div><label for="type">Type de bien</label><input id="type" placeholder="Ex. : maison individuelle"></div>
-      <div><label for="addr">Adresse du bien</label><input id="addr" placeholder="N°, rue, code postal, ville"></div>
-      <div><label for="dc">Date prévue du compromis</label><input id="dc" type="date"></div>
+      <div><label for="type">Type de bien<span class="req" aria-hidden="true">*</span></label><input id="type" required placeholder="Ex. : maison individuelle"></div>
+      <div><label for="addr">Adresse du bien<span class="req" aria-hidden="true">*</span></label><input id="addr" required placeholder="N°, rue, code postal, ville"></div>
+      <div><label for="dc">Date prévue du compromis<span class="req" aria-hidden="true">*</span></label><input id="dc" type="date" required></div>
       <div><label for="da">Date prévue de l'acte (facultatif)</label><input id="da" type="date"></div>
     </div>
+    <div class="reqnote"><span class="req">*</span> Champ obligatoire</div>
   </section>
 
   <section class="card">
@@ -163,7 +168,7 @@
   <div class="box">
     <h2 id="prefs-title">Préférences</h2>
     <div id="prefmsg" class="prefmsg">Pour lancer un contrôle, renseignez d'abord une clé API Anthropic.</div>
-    <div class="row"><label for="key">Clé API Anthropic</label><input id="key" type="password" placeholder="sk-ant-…" autocomplete="off"></div>
+    <div class="row"><label for="key">Clé API Anthropic<span class="req" aria-hidden="true">*</span></label><input id="key" type="password" placeholder="sk-ant-…" autocomplete="off"></div>
     <div class="row"><label for="model">Modèle</label><select id="model">
       <option value="claude-sonnet-5-5">Claude Sonnet 5.5 (rapide)</option>
       <option value="claude-opus-5-5">Claude Opus 5.5 (plus approfondi)</option>
