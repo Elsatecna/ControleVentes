@@ -9,6 +9,10 @@ Prototype Atecna : une page web qui contrôle les pièces d'un dossier de vente 
 3. Renseigner le dossier (type de bien, adresse, dates du compromis et de l'acte).
 4. Déposer les pièces en PDF, puis cliquer sur « Contrôler le dossier ».
 
+## Mode démonstration
+
+Avec les 12 pièces du dossier fictif de démonstration (reconnues à leur taille), la page affiche le résultat enregistré d'une analyse réelle de Claude, sans clé API ni appel au réseau. Avec d'autres pièces, l'analyse réelle se lance si une clé est renseignée dans les Préférences.
+
 ## Limites du prototype
 
 - Uniquement des PDF contenant du texte : les documents scannés ne sont pas lus.
